@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Karyawan;
 use App\Models\Product;
 use App\Models\Transaction;
 use Carbon\Carbon;
@@ -17,9 +18,14 @@ class DashboardController extends Controller
         $recentTransactions = Transaction::with('user')->latest()->take(5)->get();
         $products = Product::with('category')->where('stock', '<', 10)->get();
 
+        $totalKaryawan = Karyawan::count();
+        $totalGajiKotor = Karyawan::sum(\DB::raw('gaji_pokok + tunjangan'));
+        $rataRataGaji = Karyawan::avg(\DB::raw('gaji_pokok + tunjangan'));
+
         return view('dashboard', compact(
             'totalProducts', 'lowStockProducts', 'todaySales',
-            'todayTransactions', 'recentTransactions', 'products'
+            'todayTransactions', 'recentTransactions', 'products',
+            'totalKaryawan', 'totalGajiKotor', 'rataRataGaji'
         ));
     }
 }

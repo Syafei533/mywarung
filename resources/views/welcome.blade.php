@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyWarung - Warungku</title>
+    <title>MyCafe - C389 Cafe</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-gradient-to-br from-amber-50 to-orange-100 font-sans antialiased">
     <div class="min-h-screen flex flex-col">
         <nav class="px-6 py-4 flex items-center justify-between">
-            <a href="/" class="text-xl font-bold text-amber-600">MyWarung</a>
+            <a href="/" class="text-xl font-bold text-amber-600">MyCafe</a>
             <a href="{{ route('login') }}"
                 class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-sm font-medium rounded-lg transition">
                 Masuk
@@ -19,10 +19,10 @@
         <div class="flex-1 flex items-center justify-center px-4 py-12">
             <div class="text-center max-w-2xl">
                 <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 leading-tight">
-                    Kelola Warung <span class="text-amber-600">Lebih Mudah</span>
+                    Kelola Cafe <span class="text-amber-600">Lebih Mudah</span>
                 </h1>
                 <p class="mt-4 text-lg text-gray-600 max-w-lg mx-auto">
-                    Sistem kasir dan manajemen stok untuk warung kamu. Cepat, mudah, dan terpercaya.
+                    Sistem kasir dan manajemen untuk cafe kamu. Cepat, mudah, dan terpercaya.
                 </p>
                 <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
                     <a href="{{ route('login') }}"
@@ -58,7 +58,7 @@
         </div>
 
         <footer class="py-4 text-center text-sm text-gray-400">
-            &copy; {{ date('Y') }} MyWarung. All rights reserved.
+            &copy; {{ date('Y') }} MyCafe. All rights reserved.
         </footer>
     </div>
 </body>

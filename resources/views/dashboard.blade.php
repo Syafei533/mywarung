@@ -26,6 +26,23 @@
         </div>
     </div>
 
+    @if (auth()->user()->isAdmin())
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 lg:gap-4 mb-6">
+        <div class="bg-white rounded-xl shadow-sm p-5 border border-gray-100">
+            <div class="text-sm text-gray-500">Total Karyawan</div>
+            <div class="text-2xl font-bold text-amber-600 mt-1">{{ $totalKaryawan }}</div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-5 border border-gray-100">
+            <div class="text-sm text-gray-500">Total Gaji Kotor</div>
+            <div class="text-2xl font-bold text-amber-600 mt-1">Rp {{ number_format($totalGajiKotor, 0, ',', '.') }}</div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-5 border border-gray-100">
+            <div class="text-sm text-gray-500">Rata-Rata Gaji</div>
+            <div class="text-2xl font-bold text-amber-600 mt-1">Rp {{ number_format($rataRataGaji ?? 0, 0, ',', '.') }}</div>
+        </div>
+    </div>
+    @endif
+
     @if ($products->count() > 0)
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
             <div class="px-5 py-4 border-b border-gray-100">
